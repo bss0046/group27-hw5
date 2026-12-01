@@ -1,0 +1,15 @@
+CXX = g++ 
+CXXFLAGS = -std=c++17 -Wall -Wextra -g
+
+.PHONY: all run clean 
+
+all: a.out
+
+a.out: main.cpp
+	$(CXX) $(CXXFLAGS) main.cpp -o main
+
+run: a.out
+	./a.out
+
+clean: 
+	rm -f a.out
