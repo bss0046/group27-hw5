@@ -6,6 +6,7 @@
 using namespace std;
 
 // required function number 1
+// if 2 people are not alive the game ends
 bool at_least_two_alive(bool a_alive, bool b_alive, bool c_alive) {
     return (a_alive && b_alive) ||
            (a_alive && c_alive) ||
@@ -29,6 +30,7 @@ void test_at_least_two_alive() {
 }
 
 // required function number 4
+// charlie never misses, he shoots 3rd
 void Charlie_shoots(bool& a_alive, bool& b_alive) {
     if (b_alive) {
         b_alive = false;
@@ -65,6 +67,7 @@ void test_Charlie_shoots() {
 
 
 // required function number 3
+// bob misses 1/2 time, he shoots second
 void Bob_shoots(bool& a_alive, bool& c_alive) {
     const bool hit = std::rand() % 2 == 0;
 
@@ -105,6 +108,7 @@ void test_Bob_shoots() {
 
 // aaron strategy number 1 (he doest miss on purpose)
 // the 2nd of required functions
+// aaron misses 2/3 of times, he shoots first 
 void Aaron_shoots1(bool& b_alive, bool& c_alive) {
     const bool hit = std::rand() % 3 == 0;
 
@@ -174,7 +178,7 @@ void test_Aaron_shoots2() {
 
 int main()
 {
-    // run all 5 test cases to verify functions work 
+    // run all 5 test cases to verify functions work (also required by rubric)
     test_at_least_two_alive();
     test_Aaron_shoots1();
     test_Bob_shoots();
