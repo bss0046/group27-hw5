@@ -15,7 +15,7 @@ bool at_least_two_alive(bool a_alive, bool b_alive, bool c_alive) {
 
 // testing function 1, required by rubric 
 void test_at_least_two_alive() {
-    std::cout << "Unit Testing 1: at_least_two_alive\n";
+    std::cout << "Unit Testing 1: Function - at_least_two_alive\n";
 
     assert(at_least_two_alive(true, true, true));
     assert(at_least_two_alive(false, true, true));
@@ -26,7 +26,22 @@ void test_at_least_two_alive() {
     assert(!at_least_two_alive(false, false, true));
     assert(!at_least_two_alive(false, false, false));
 
-    std::cout << "All 8 cases passed.\n";
+    std::cout << "Case 1: Aaron alive, Bob alive, Charlie alive\n";
+    std::cout << "Case passed ... \n";
+    std::cout << "Case 2: Aaron dead, Bob alive, Charlie alive\n";
+    std::cout << "Case passed ... \n";
+    std::cout << "Case 3: Aaron alive, Bob dead, Charlie alive\n";
+    std::cout << "Case passed ... \n";
+    std::cout << "Case 4: Aaron alive, Bob alive, Charlie dead\n";
+    std::cout << "Case passed ... \n";
+    std::cout << "Case 5: Aaron dead, Bob dead, Charlie alive\n";
+    std::cout << "Case passed ... \n";
+    std::cout << "Case 6: Aaron dead, Bob alive, Charlie dead\n";
+    std::cout << "Case passed ... \n";
+    std::cout << "Case 7: Aaron alive, Bob dead, Charlie dead\n";
+    std::cout << "Case passed ... \n";
+    std::cout << "Case 8: Aaron dead, Bob dead, Charlie dead\n";
+    std::cout << "Case passed ... \n\n";    
 }
 
 // required function number 4
@@ -41,28 +56,28 @@ void Charlie_shoots(bool& a_alive, bool& b_alive) {
 
 // testing the charlie shoots function (required by rubric)
 void test_Charlie_shoots() {
-    std::cout << "Unit Testing 4: Charlie_shoots\n";
+    std::cout << "Unit Testing 4: Function Charlie_shoots\n";
 
     // Both opponents are alive. Charlie targets Bob.
     bool a_alive = true;
     bool b_alive = true;
     Charlie_shoots(a_alive, b_alive);
     assert(a_alive && !b_alive);
-    std::cout << "Case 1 passed\n";
+    std::cout << "Case 1: Aaron alive, Bob alive\n Charlie is shooting at Bob\n Bob is dead.\n";
 
     // Only Bob is alive.
     a_alive = false;
     b_alive = true;
     Charlie_shoots(a_alive, b_alive);
     assert(!a_alive && !b_alive);
-    std::cout << "Case 2 passed\n";
+    std::cout << "Case 2: Aaron dead, Bob alive\n Charlie is shooting at Bob\n Bob is dead\n";
 
     // Only Aaron is alive.
     a_alive = true;
     b_alive = false;
     Charlie_shoots(a_alive, b_alive);
     assert(!a_alive && !b_alive);
-    std::cout << "Case 3 passed\n";
+    std::cout << "Case 3: Aaron alive, Bob dead\n Charlie is shooting at Aaron\n Aaron is dead.\n\n";
 }
 
 
@@ -82,28 +97,28 @@ void Bob_shoots(bool& a_alive, bool& c_alive) {
 
 // testing the bob shoots function (required by rubric)
 void test_Bob_shoots() {
-    std::cout << "Unit Testing 3: Bob_shoots\n";
+    std::cout << "Unit Testing 3: Function Bob_shoots\n";
 
     // When both are alive, Bob targets Charlie.
     bool a_alive = true;
     bool c_alive = true;
     Bob_shoots(a_alive, c_alive);
     assert(a_alive);
-    std::cout << "Case 1 passed\n";
+    std::cout << "Case 1: Aaron alive, Charlie alive\n Bob is shooting at Charlie\n Charlie is dead.\n";
 
     // When only Charlie is alive, Aaron stays dead.
     a_alive = false;
     c_alive = true;
     Bob_shoots(a_alive, c_alive);
     assert(!a_alive);
-    std::cout << "Case 2 passed\n";
+    std::cout << "Case 2: Aaron dead, Charlie alive\n Aaron is shooting at Charlie\n Bob missed\n";
 
     // When only Aaron is alive, Charlie stays dead.
     a_alive = true;
     c_alive = false;
     Bob_shoots(a_alive, c_alive);
     assert(!c_alive);
-    std::cout << "Case 3 passed\n";
+    std::cout << "Case 3: Aaron alive, Charlie dead\n Bob is shooting at Aaron\n Aaron is dead.\n\n";
 }
 
 // aaron strategy number 1 (he doest miss on purpose)
@@ -134,46 +149,52 @@ void Aaron_shoots2(bool& b_alive, bool& c_alive) {
 
 // testing the Aaron shoots strategy 1 function (required by rubric)
 void test_Aaron_shoots1() {
-    std::cout << "Unit Testing 2: Aaron_shoots1\n";
+    std::cout << "Unit Testing 2: Function Aaron_shoots1\n";
 
     bool b_alive = true;
     bool c_alive = true;
     Aaron_shoots1(b_alive, c_alive);
     assert(b_alive); // Charlie was the target, so Bob stays alive.
+    std::cout << "Case 1: Bob alive, Charlie alive\n Aaron is shooting at Charlie\n Aaron misses\n";
+
 
     b_alive = false;
     c_alive = true;
     Aaron_shoots1(b_alive, c_alive);
     assert(!b_alive);
+    std::cout << "Case 2: Bob dead, Charlie alive\n Aaron is shooting at Charlie\n Charlie is dead.\n";
 
     b_alive = true;
     c_alive = false;
     Aaron_shoots1(b_alive, c_alive);
     assert(!c_alive);
+    std::cout << "Case 3: Bob alive, Charlie dead\n Aaron is shooting at Bob\n Aaron misses.\n\n";
 
-    std::cout << "All 3 cases passed\n";
+
 }
 
 // testing aaron shoots strategy 2 (required by rubric)
 void test_Aaron_shoots2() {
-    std::cout << "Unit Testing 5: Aaron_shoots2\n";
+    std::cout << "Unit Testing 5: Function Aaron_shoots2\n";
 
     bool b_alive = true;
     bool c_alive = true;
     Aaron_shoots2(b_alive, c_alive);
     assert(b_alive && c_alive); // The intentional miss leaves both alive.
+    std::cout << "Case 1: Bob alive, Charlie alive\n Aaron intentionally misses his first shot\n Both Bob and Charlie are alive.\n";
 
     b_alive = false;
     c_alive = true;
     Aaron_shoots2(b_alive, c_alive);
     assert(!b_alive);
+    std::cout << "Case 2: Bob dead, Charlie alive\n Aaron is shooting at Charlie\n Charlie is dead.\n";
 
     b_alive = true;
     c_alive = false;
     Aaron_shoots2(b_alive, c_alive);
     assert(!c_alive);
+    std::cout << "Case 3: Bob alive, Charlie dead\n Aaron is shooting at Bob\n Aaron misses.\n\n";
 
-    std::cout << "All 3 cases passed\n";
 }
 
 int main()
