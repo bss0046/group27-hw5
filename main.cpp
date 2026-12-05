@@ -2,6 +2,7 @@
 #include <cstdlib>
 #include <ctime>
 #include <cassert>
+#include "person.h"
 
 using namespace std;
 
@@ -111,7 +112,7 @@ void test_Bob_shoots() {
     c_alive = true;
     Bob_shoots(a_alive, c_alive);
     assert(!a_alive);
-    std::cout << "Case 2: Aaron dead, Charlie alive\n Aaron is shooting at Charlie\n Bob missed\n";
+    std::cout << "Case 2: Aaron dead, Charlie alive\n Bob is shooting at Charlie\n Bob missed\n";
 
     // When only Aaron is alive, Charlie stays dead.
     a_alive = true;
@@ -205,5 +206,79 @@ int main()
     test_Bob_shoots();
     test_Charlie_shoots();
     test_Aaron_shoots2();
+
+    // create the person objects
+    Person Aaron(true, 1.0/3);
+    Person Bob(true, 1.0/2);
+    Person Charlie(true, 1.0); 
+
+    // seeding for random number generator
+    srand(time(0));
+
+    // initialising runs
+    int RUNS = 10000;
+
+    // creating first loop
+    int a1 = 0, b1 = 0, c1 = 0;
+    for (int i = 0; i<RUNS; i++){
+        bool a_alive = true;
+        bool b_alive = true;
+        bool c_alive = true;
+        // playing the game
+        while(at_least_two_alive(a_alive, b_alive, c_alive)){
+            if (a_alive) Aaron_shoots1(b_alive, c_alive);
+            if (b_alive) Bob_shoots(a_alive, c_alive);
+            if (c_alive) Charlie_shoots(a_alive, b_alive);
+        }
+        if (a_alive){
+            a1++;
+        }
+        else if(b_alive){
+            b1++;
+        }
+        else 
+            c1++;
+    }
+    cout<<"Strategy 1:"<<endl;
+    cout<<"Aaron won: "<<a1 <<" ("<<100.0 * a1 / RUNS << "%)\n";
+    cout<<"Bob won: "<<b1 <<" ("<<100.0 * b1 / RUNS << "%)\n";
+    cout<<"Charlie won: "<<c1 <<" ("<<100.0 * c1 / RUNS << "%)\n";
+
+    // strategy 2 (Aaron misses on purpose)
+    int a2 = 0;
+    int b2 = 0;
+    int c2 = 0;
+    for (int i = 0; i<RUNS; i++){
+        bool a_alive = true;
+        bool b_alive = true;
+        bool c_alive = true;
+
+        while(at_least_two_alive(a_alive, b_alive, c_alive)){
+            if (a_alive){
+                Aaron_shoots2(b_alive, c_alive);
+            }
+            if(b_alive){
+                Bob_shoots(a_alive, c_alive);
+            }
+            if(c_alive){
+                Charlie_shoots(a_alive, b_alive);
+            }
+        }
+
+        if (a_alive){
+            a2++;
+        }
+        else if(b_alive){
+            b2++;
+        }
+        else{
+            c2++;
+        }
+    }
+    cout<<"Strategy 2:"<<endl;
+    cout<<"Aaron won: "<<a2 <<" ("<<100.0 * a2 / RUNS << "%)\n";
+    cout<<"Bob won: "<<b2 <<" ("<<100.0 * b2 / RUNS << "%)\n";
+    cout<<"Charlie won: "<<c2 <<" ("<<100.0 * c2 / RUNS << "%)\n";
+
     return 0;
 }
