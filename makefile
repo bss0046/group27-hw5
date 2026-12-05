@@ -5,7 +5,7 @@ CXXFLAGS = -std=c++17 -Wall -Wextra -g
 
 all: a.out
 
-a.out: main.cpp
+a.out: main.cpp person.h
 	$(CXX) $(CXXFLAGS) main.cpp -o a.out
 
 run: a.out
