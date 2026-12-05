@@ -10,6 +10,7 @@ class Person
         int wins; 
 
     public:
+    // person constructor
         Person(bool Alive, double Aim) : alive(Alive), aim(Aim), wins(0) {}
 
         // checks if alive or dead
